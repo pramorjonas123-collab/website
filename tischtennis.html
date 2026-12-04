@@ -1,0 +1,682 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tischtennis-Welt | Dein Einstieg in den Sport</title>
+
+<style>
+/* GRUNDEINSTELLUNGEN */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f5f5;
+    color: #222;
+    line-height: 1.7;
+}
+
+:root {
+    --rot: #e52332;
+    --schwarz: #171717;
+    --weiss: #ffffff;
+}
+
+/* NAVIGATION */
+header {
+    background: var(--schwarz);
+    color: white;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--rot);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--rot);
+}
+
+/* STARTSEITE */
+.hero {
+    min-height: 520px;
+    background:
+    linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+    url("https://images.unsplash.com/photo-1611251135345-18c56206b863?auto=format&fit=crop&w=1600&q=85");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 60px 20px;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 58px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--rot);
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+.button {
+    display: inline-block;
+    background: var(--rot);
+    color: white;
+    padding: 13px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #b91624;
+    transform: translateY(-3px);
+}
+
+/* ALLGEMEINE BEREICHE */
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 15px;
+    color: var(--schwarz);
+}
+
+.section-title span {
+    color: var(--rot);
+}
+
+.section-intro {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 40px;
+    color: #666;
+}
+
+/* INFORMATIONEN */
+.info {
+    background: white;
+}
+
+.info-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.info-content img {
+    width: 100%;
+    border-radius: 12px;
+    object-fit: cover;
+    max-height: 360px;
+}
+
+.info-text h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+    color: var(--rot);
+}
+
+/* REGELN */
+.rules {
+    background: #eeeeee;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 27px;
+    border-radius: 12px;
+    border-bottom: 5px solid var(--rot);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+.card .number {
+    font-size: 32px;
+    color: var(--rot);
+    font-weight: bold;
+}
+
+.card h3 {
+    margin: 10px 0;
+    color: var(--schwarz);
+}
+
+/* AUSRÜSTUNG */
+.equipment {
+    background: white;
+}
+
+.equipment .card {
+    text-align: center;
+}
+
+.equipment .icon {
+    font-size: 45px;
+}
+
+/* TIPPS */
+.tips {
+    background: var(--schwarz);
+    color: white;
+}
+
+.tips .section-title {
+    color: white;
+}
+
+.tips .section-intro {
+    color: #ccc;
+}
+
+.tip-box {
+    background: #252525;
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 5px solid var(--rot);
+}
+
+.tip-box h3 {
+    color: #ff5965;
+    margin-bottom: 10px;
+}
+
+/* TECHNIKEN */
+.techniques {
+    background: #eeeeee;
+}
+
+.technique-image {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+/* ABSCHLUSS */
+.cta {
+    background: var(--rot);
+    color: white;
+    text-align: center;
+}
+
+.cta h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    margin-bottom: 25px;
+}
+
+.cta .button {
+    background: white;
+    color: var(--rot);
+}
+
+/* FOOTER */
+footer {
+    background: #111;
+    color: #aaa;
+    text-align: center;
+    padding: 25px;
+}
+
+footer span {
+    color: var(--rot);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .info-content {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    .hero {
+        min-height: 450px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+    <div class="logo">🏓 Tischtennis<span>Welt</span></div>
+
+    <nav>
+        <a href="#start">Start</a>
+        <a href="#info">Über Tischtennis</a>
+        <a href="#regeln">Regeln</a>
+        <a href="#ausruestung">Ausrüstung</a>
+        <a href="#tipps">Tipps</a>
+        <a href="#techniken">Techniken</a>
+    </nav>
+</header>
+
+<!-- STARTSEITE -->
+<section class="hero" id="start">
+    <div class="hero-content">
+        <h1>Willkommen in der <span>Tischtennis-Welt!</span></h1>
+
+        <p>
+            Schnell, spannend und voller Action!
+            Entdecke einen der beliebtesten Rückschlagsportarten
+            der Welt und lerne Tischtennis von Grund auf kennen.
+        </p>
+
+        <a href="#info" class="button">Jetzt entdecken</a>
+    </div>
+</section>
+
+<!-- INFORMATIONEN -->
+<section class="info" id="info">
+
+    <h2 class="section-title">Was ist <span>Tischtennis?</span></h2>
+
+    <p class="section-intro">
+        Ein schneller Sport, bei dem Geschicklichkeit,
+        Konzentration und Reaktionsfähigkeit gefragt sind.
+    </p>
+
+    <div class="info-content">
+
+        <div class="info-text">
+            <h3>Ein Sport für alle!</h3>
+
+            <p>
+                Tischtennis ist ein Rückschlagspiel, bei dem zwei
+                oder vier Spieler versuchen, einen kleinen Ball
+                mit Schlägern über ein Netz zu spielen.
+            </p>
+
+            <br>
+
+            <p>
+                Ziel ist es, den Ball so auf die gegnerische
+                Tischhälfte zu spielen, dass der Gegner ihn
+                nicht regelgerecht zurückspielen kann.
+            </p>
+
+            <br>
+
+            <p>
+                Tischtennis trainiert die Reaktion, Ausdauer,
+                Konzentration und Koordination. Außerdem macht
+                es viel Spaß und kann fast in jedem Alter
+                gespielt werden.
+            </p>
+        </div>
+
+        <img
+        src="https://images.unsplash.com/photo-1611251135345-18c56206b863?auto=format&fit=crop&w=900&q=85"
+        alt="Tischtennis spielen">
+
+    </div>
+</section>
+
+<!-- REGELN -->
+<section class="rules" id="regeln">
+
+    <h2 class="section-title">Die wichtigsten <span>Spielregeln</span></h2>
+
+    <p class="section-intro">
+        Damit alle fair spielen können, gibt es einige
+        wichtige Regeln.
+    </p>
+
+    <div class="card-container">
+
+        <div class="card">
+            <div class="number">01</div>
+            <h3>Der Aufschlag</h3>
+            <p>
+                Der Ball muss auf der offenen Hand liegen,
+                hochgeworfen und anschließend mit dem
+                Schläger gespielt werden.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">02</div>
+            <h3>Punkte sammeln</h3>
+            <p>
+                Ein Satz geht normalerweise bis 11 Punkte.
+                Man benötigt mindestens zwei Punkte Vorsprung.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">03</div>
+            <h3>Seitenwechsel</h3>
+            <p>
+                Nach jedem Satz wechseln die Spieler
+                die Tischseiten.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">04</div>
+            <h3>Ballwechsel</h3>
+            <p>
+                Der Ball muss einmal auf der eigenen
+                Tischhälfte aufspringen und anschließend
+                über das Netz gespielt werden.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">05</div>
+            <h3>Aufschlagwechsel</h3>
+            <p>
+                Nach jeweils zwei Punkten wechselt
+                das Aufschlagrecht. Beim Stand von 10:10
+                wechselt es nach jedem Punkt.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="number">06</div>
+            <h3>Fair Play</h3>
+            <p>
+                Respektiere deinen Gegner, halte dich
+                an die Regeln und spiele fair.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- AUSRÜSTUNG -->
+<section class="equipment" id="ausruestung">
+
+    <h2 class="section-title">Die richtige <span>Ausrüstung</span></h2>
+
+    <p class="section-intro">
+        Für eine Partie Tischtennis brauchst du
+        nur wenige Dinge.
+    </p>
+
+    <div class="card-container">
+
+        <div class="card">
+            <div class="icon">🏓</div>
+            <h3>Tischtennisschläger</h3>
+            <p>
+                Mit dem Schläger schlägst du den Ball.
+                Er besteht aus einem Holz und zwei
+                Gummibelägen.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⚪</div>
+            <h3>Tischtennisball</h3>
+            <p>
+                Der Ball ist leicht, rund und hat
+                einen Durchmesser von 40 Millimetern.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏓</div>
+            <h3>Tischtennistisch</h3>
+            <p>
+                Der Tisch ist 2,74 Meter lang und
+                1,525 Meter breit. Er ist durch ein
+                Netz geteilt.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">👟</div>
+            <h3>Sportkleidung</h3>
+            <p>
+                Bequeme Kleidung und Hallenschuhe
+                sorgen für Bewegungsfreiheit und
+                sicheren Halt.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- TIPPS -->
+<section class="tips" id="tipps">
+
+    <h2 class="section-title">Tipps für <span>Anfänger</span></h2>
+
+    <p class="section-intro">
+        Mit diesen Tipps gelingt dir der Einstieg
+        in den Tischtennissport leichter.
+    </p>
+
+    <div class="card-container">
+
+        <div class="tip-box">
+            <h3>🎯 1. Regelmäßig üben</h3>
+            <p>
+                Übe regelmäßig, um ein besseres
+                Ballgefühl zu entwickeln.
+            </p>
+        </div>
+
+        <div class="tip-box">
+            <h3>🏓 2. Richtig halten</h3>
+            <p>
+                Achte auf einen lockeren und
+                sicheren Griff des Schlägers.
+            </p>
+        </div>
+
+        <div class="tip-box">
+            <h3>👀 3. Ball beobachten</h3>
+            <p>
+                Behalte den Ball immer im Blick
+                und versuche, seine Flugbahn
+                einzuschätzen.
+            </p>
+        </div>
+
+        <div class="tip-box">
+            <h3>🦶 4. In Bewegung bleiben</h3>
+            <p>
+                Stelle dich auf die Fußballen
+                und bleibe bereit für den nächsten
+                Ball.
+            </p>
+        </div>
+
+        <div class="tip-box">
+            <h3>💪 5. Geduldig sein</h3>
+            <p>
+                Fehler gehören dazu. Gib nicht
+                auf und verbessere dich Schritt
+                für Schritt.
+            </p>
+        </div>
+
+        <div class="tip-box">
+            <h3>😊 6. Spaß haben</h3>
+            <p>
+                Spiele mit Freunden und genieße
+                jeden Ballwechsel.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- SCHLAGTECHNIKEN -->
+<section class="techniques" id="techniken">
+
+    <h2 class="section-title">Die wichtigsten <span>Schlagtechniken</span></h2>
+
+    <p class="section-intro">
+        Lerne die verschiedenen Schlagarten kennen
+        und verbessere dein Spiel!
+    </p>
+
+    <div class="card-container">
+
+        <div class="card">
+            <h3>Vorhand</h3>
+            <p>
+                Der Ball wird auf der Seite der
+                Schlaghand gespielt. Eine wichtige
+                Grundtechnik für Anfänger.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Rückhand</h3>
+            <p>
+                Der Ball wird vor dem Körper
+                auf der anderen Seite der
+                Schlaghand gespielt.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Topspin</h3>
+            <p>
+                Eine offensive Technik, bei der
+                der Ball mit viel Vorwärtsdrall
+                gespielt wird.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Schupfball</h3>
+            <p>
+                Ein kontrollierter Schlag mit
+                Unterschnitt, der besonders für
+                ein sicheres Spiel wichtig ist.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Block</h3>
+            <p>
+                Ein gegnerischer Angriff wird
+                mit einem kurzen, kontrollierten
+                Schlägerkontakt zurückgespielt.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Schmetterball</h3>
+            <p>
+                Ein harter, schneller Angriffsschlag,
+                mit dem du einen hohen Ball
+                direkt angreifen kannst.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABSCHLUSS -->
+<section class="cta">
+    <h2>Bereit für dein erstes Match?</h2>
+
+    <p>
+        Schnapp dir einen Schläger, finde einen Spielpartner
+        und entdecke die spannende Welt des Tischtennis!
+    </p>
+
+    <a href="#start" class="button">Zurück nach oben ↑</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>
+        © 2026 <span>TischtennisWelt</span> |
+        Mit Spaß zum Erfolg! 🏓
+    </p>
+</footer>
+
+</body>
+</html>
